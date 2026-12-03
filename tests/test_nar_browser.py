@@ -1,6 +1,6 @@
 import base64,hashlib,io,json,threading,urllib.request,urllib.error,zipfile
 from nar_browser import make_server,example
-from aptcas import __version__
+from aptcas import __version__, DISPLAY_VERSION
 
 def test_browser_end_to_end():
  s=make_server(0);t=threading.Thread(target=s.serve_forever,daemon=True);t.start();url=f'http://127.0.0.1:{s.server_port}'
@@ -9,7 +9,7 @@ def test_browser_end_to_end():
   if origin:h['Origin']=origin
   return urllib.request.urlopen(urllib.request.Request(url+'/run',json.dumps(q).encode(),h),timeout=60)
  try:
-  assert b'1.0 RC5' in urllib.request.urlopen(url).read()
+  assert DISPLAY_VERSION.encode("utf-8") in urllib.request.urlopen(url).read()
   assert json.load(urllib.request.urlopen(url+'/info'))['version']==__version__
   c=example('ATP offset');c['offset'].update(core_min=8,core_max=8,start_min=1,start_max=1)
   q={'config':c,'mode':'offset'}

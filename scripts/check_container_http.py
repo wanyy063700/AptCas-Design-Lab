@@ -10,7 +10,7 @@ for i in range(30):
     except OSError:
         if i==29:raise
         time.sleep(2)
-assert info['version']=='1.0.0rc5',info
+assert info['version']=='1.0.0',info
 page=get('/').decode('utf-8');token=re.search(r"token='([^']+)'",page).group(1)
 name='ATP offset' if a.local_only else 'ATP Vienna quick'
 if not a.local_only:assert info['capabilities']['vienna']['installed'] and info['capabilities']['vienna']['version']=='2.7.2',info

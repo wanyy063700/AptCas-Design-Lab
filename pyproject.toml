@@ -5,6 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aptcas-design-lab"
 dynamic = ["version"]
+authors = [{name = "Youyang Wan"}, {name = "Zipei Huang"}]
 description = "Computational aptamer–blocker design and CRISPR sequence compatibility (conditional models)"
 readme = "README.md"
 license = {file = "LICENSE"}

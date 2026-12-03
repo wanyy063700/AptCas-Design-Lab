@@ -1,6 +1,6 @@
-# Interactive Browser Edition (1.0 RC5)
+# Interactive Browser Edition (1.0.0)
 
-This release completes the RC4.1 interface work under the PEP 440-compliant version `1.0.0rc5`. All original scientific modules are unchanged, except the version metadata in `aptcas/__init__.py`. This is a local research application, not a public server or an experimental activity predictor.
+This interface was completed in RC5 (`1.0.0rc5`) and is retained in the version 1.0.0 release preparation. All original scientific modules are unchanged, except the version metadata in `aptcas/__init__.py`. This is a local research application, not a public server or an experimental activity predictor.
 
 ## Launch and design
 
@@ -20,4 +20,4 @@ Run `Run_All_Validation_Windows.bat` once in the existing ViennaRNA environment.
 
 In the browser, load ATP variants and follow the 5–10 mismatch example above. Set batch size 50 and verify preview 154; four batches must yield 50/50/50/4. Check pagination and exports. Select a mismatch result, Refine, choose a disjoint region, and verify the parent operation/tails in the descendants. Optional actual ViennaRNA check: limit to positions 5,6, one mismatch, disable other families, choose ViennaRNA, set external jobs = 3, and verify 3/3/1 batches and all actual engine statuses. For an existing offset parent with tails, inspect inherited sequences. Send a history ZIP or screenshots if desired. If a UI error appears, send the exact message and operation.
 
-An optional native Playwright smoke is supplied in `scripts/browser_interaction_smoke.py`; it is not required to use the program. The Linux environment blocked native HTTP Chromium navigation, but the independent HTTP API tests and offline DOM real-event tests passed. See `TEST_REPORT.md` for the distinction.
+An optional native Playwright smoke is supplied in `scripts/browser_interaction_smoke.py`; it is not required to use the program. The original local environment blocked native HTTP Chromium navigation; RC5 subsequently passed the native Linux Chromium smoke test on GitHub Actions (run 47056115603). See `TEST_REPORT.md` for historical local tests. Final 1.0.0 cloud validation remains pending.

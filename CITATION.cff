@@ -1,8 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this software, cite the final archived release when available. Author names to be finalized before public release."
+message: "If you use this software, please cite the version used and the associated publication when available."
 title: "AptCas Design Lab"
-version: 1.0.0rc5
+version: 1.0.0
 license: MIT
 type: software
+repository-code: "https://github.com/wanyy063700/AptCas-Design-Lab"
 authors:
-  - name: "AptCas Design Lab contributors"
+  - family-names: Wan
+    given-names: Youyang
+  - family-names: Huang
+    given-names: Zipei

@@ -1,3 +1,11 @@
+# 1.0.0 — release preparation (unpublished)
+
+- Record software authors Youyang Wan and Zipei Huang in citation and package metadata.
+- Update version metadata, browser labels and corresponding version checks.
+- Preserve the RC5 core hash manifest; verify the version-only change in aptcas/__init__.py.
+- Distinguish completed RC5 cross-platform and container validation from pending 1.0.0 revalidation.
+- No new scientific model or V2.0 algorithm. Publication and rights review remain pending.
+
 # RC5 (1.0.0rc5) — interactive browser completion (planned RC4.1)
 
 - Add direct editing and assay forms, draggable original reference-B region, per-family controls, count preview and candidate selection/refinement.
