@@ -1,0 +1,3 @@
+# Third-party notices: review before redistribution
+
+The ViennaRNA notice transcribes https://github.com/ViennaRNA/ViennaRNA/blob/v2.7.2/COPYING . Preserve all upstream distribution metadata and applicable subcomponent notices. Credit the ViennaRNA authors and Institute for Theoretical Chemistry, University of Vienna. Cite Lorenz et al., ViennaRNA Package 2.0, Algorithms Mol Biol 6, 26 (2011), https://doi.org/10.1186/1748-7188-6-26. No fee-based redistribution; contact authors for commercial-product integration. MIT applies to original AptCas code only. Review exact wheel and bundled subcomponent terms before publication. No NUPACK package is installed. This is not a complete license audit.

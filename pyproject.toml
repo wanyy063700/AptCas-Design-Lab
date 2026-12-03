@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aptcas-design-lab"
+dynamic = ["version"]
+description = "Computational aptamer–blocker design and CRISPR sequence compatibility (conditional models)"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.11,<2", "biopython>=1.83,<2", "matplotlib>=3.8,<4"]
+classifiers = ["Development Status :: 4 - Beta", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Bio-Informatics"]
+
+[project.optional-dependencies]
+vienna = ["ViennaRNA>=2.7.2,<2.8"]
+test = ["pytest>=8,<10", "Pillow>=10"]
+
+[project.scripts]
+aptcas-design = "unified_cli:main"
+aptcas-browser = "nar_browser:main"
+aptcas-desktop = "desktop:main"
+aptcas-backend-check = "backend_selftest:main"
+
+[tool.setuptools]
+packages = ["aptcas"]
+py-modules = ["nar_browser", "browser_studio", "desktop", "studio_lab", "unified_lab", "unified_cli", "backend_selftest", "legacy_desktop", "small_molecule_lab", "small_molecule_cli", "cli", "web_app", "small_web", "app"]
+
+[tool.setuptools.dynamic]
+version = {attr = "aptcas.__version__"}
+
+[tool.setuptools.package-data]
+aptcas = ["public_examples/*.json", "browser.html"]

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the final archived release when available. Author names to be finalized before public release."
+title: "AptCas Design Lab"
+version: 1.0.0rc5
+license: MIT
+type: software
+authors:
+  - name: "AptCas Design Lab contributors"

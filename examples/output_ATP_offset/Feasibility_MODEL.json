@@ -1,0 +1,12 @@
+{
+  "blank_floor_pct": 0.0,
+  "blank_limit_pct": 5.0,
+  "focus_dose": 15.0,
+  "target_unit": "uM",
+  "goal_total_pct": 90.0,
+  "scope": "1:1 exclusive equilibrium upper bound on TOTAL free B given blank constraint; not a bound on real assays or net-release optimum.",
+  "status": "CONDITIONAL_BOUND",
+  "max_KdB_nM": 2.8947368421052633,
+  "max_focus_total_pct": 9.800051762946877,
+  "goal_possible_in_model": false
+}

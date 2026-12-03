@@ -1,0 +1,15 @@
+*
+!aptcas/
+!aptcas/**
+!*.py
+!pyproject.toml
+!README.md
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!requirements-container.txt
+!licenses/
+!licenses/**
+!examples/
+!examples/**
+!scripts/
+!scripts/validate_vienna_direct.py

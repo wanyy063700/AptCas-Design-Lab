@@ -1,0 +1,7 @@
+# NAR release preparation — RC5 staging
+
+Target: stand-alone application, NAR Web Server Issue. See https://academic.oup.com/nar/pages/Submission_Webserver . Proposal approval precedes manuscript submission. Usable software, container, English help and examples are required. No acceptance implied.
+
+Historical RC5 Windows owner report: 220 passed, four license-disabled NUPACK skips; ViennaRNA 2.7.2 checks passed. Linux original RC5: 217 passed, seven skips. Native browser GUI, macOS and container builds are separate gates. ATP retrospective data analysis, 5,000-sequence ViennaRNA ranking and OTA measured-affinity-input competition benchmark were performed separately; these do not establish prospective release accuracy. Raw experimental workbooks, manuscript and private reports are not included here. Exact RC5 core bytes retained, no V2.0 algorithm upgrade.
+
+The Docker recipe now installs ViennaRNA 2.7.2 and is intended for free research use under separate terms. It has not been built in this environment. `docker compose up --build` and open http://127.0.0.1:8765 . Do not expose the local service to the internet. `python scripts/check_container_http.py` verifies 18 real ViennaRNA calculations and archive integrity. Workflows are manually triggered, with publication opt-in and matching tag required. Complete source, copyright and third-party review before public release. A DOI archive remains a separate NAR requirement; see https://academic.oup.com/nar/pages/data_deposition_and_standardization .

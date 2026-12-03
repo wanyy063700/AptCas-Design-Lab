@@ -1,0 +1,19 @@
+{
+  "aptcas/__init__.py": "091bef210a348bbe1409eb5cb3a35ea852b95d6711e6eb85855ed795af04c696",
+  "aptcas/cas.py": "81efe4d8c69b1355c12d08f0e11fe891df356c9e3b40c3a58501954e91a81ed6",
+  "aptcas/engines.py": "65714967c6385b40ba8915b3a21eda680b379759ad83261f4fc3afc3bee7965d",
+  "aptcas/equilibrium.py": "46c07b6370fbcf57465aa683a231eaad34f9879feca86e4fc073cbda7c02da3d",
+  "aptcas/export.py": "0d6fea9f79d4bfab44f3884750b893db51f1da4b6391818ea28b0f43a72f50cc",
+  "aptcas/offset.py": "998a7df03077a6e1977bc54179035b9984d5cddd6ac67b5ae16dde7d8554887d",
+  "aptcas/provenance.py": "21c973626a9d65e77d630571dca4a8998e3871dde34c729994be0d7491b51c0c",
+  "aptcas/sequences.py": "6b357893d38fe20fed7a5ed6bf9bb71ed8b5ba8b6b9a75b288960bb55b66a091",
+  "aptcas/small_export.py": "5f787a126b8f253c3a1022599193c42e67d7aac5ac171213a83587c52d551027",
+  "aptcas/small_molecule.py": "a7d96fa4e3a2e9c2ab6ce4f81a13f45691ae3e8cbf59dac3dcb626bbc5901598",
+  "aptcas/structure.py": "d88e0ab3244ba1629ec071882bb97599f9525b5c0f45a92c6509bf3ff7356b7b",
+  "aptcas/studio.py": "507c6ace4b220c0b90737253b903eb68352b5b010ed5f88cd8273b2bb16bdc2f",
+  "aptcas/ui_labels.py": "a3a29e5cb8914426b597c303c548c25f78426cf34e8775099f18c7e79e13716c",
+  "aptcas/unified.py": "d7f8572a35d86a1128590a385e6034a53c3497161dae99110fb0be82b1b19f26",
+  "aptcas/unified_export.py": "ed908f2f4ea603409775a19395631fb9871f7945f97c198f9c7167a3cc74661f",
+  "aptcas/visual.py": "e5a7e30095ca1db9f3f4df1562d741d2f0ba2f843d8c6abe373b075ed63d4660",
+  "aptcas/workflow.py": "422d791cd038004c6ab3b22153440835f53325468659b285f93e168d64423606"
+}

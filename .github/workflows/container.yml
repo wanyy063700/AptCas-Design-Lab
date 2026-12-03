@@ -1,0 +1,95 @@
+name: Build, test and optionally publish GHCR image
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish tested images (only after rights review and native tests; requires matching version tag)
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: aptcas-container-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set image name and validate publication ref
+        shell: bash
+        run: |
+          VERSION=$(python -c 'from aptcas import __version__; print(__version__)')
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+          if [ '${{ inputs.publish }}' = 'true' ]; then
+            test "$GITHUB_REF" = "refs/tags/v$VERSION"
+          fi
+      - run: python scripts/check_release_core.py
+      - name: Build native image
+        run: docker build --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" --label "org.opencontainers.image.revision=${{ github.sha }}" --label "org.opencontainers.image.version=$VERSION" -t aptcas:test .
+      - name: Verify actual ViennaRNA and container HTTP
+        shell: bash
+        run: |
+          mkdir -p qa/container
+          docker run --rm --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges aptcas:test python scripts/validate_vienna_direct.py --out /tmp/direct.json > qa/container/direct.json
+          docker run -d --name aptcas-test --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:8765:8765 aptcas:test
+          trap 'docker logs aptcas-test > qa/container/server.log 2>&1 || true; docker rm -f aptcas-test >/dev/null || true' EXIT
+          python scripts/check_container_http.py | tee qa/container/http.json
+      - name: Record image and dependencies
+        run: |
+          docker image inspect aptcas:test > qa/container/image.json
+          docker run --rm aptcas:test python -m pip freeze > qa/container/dependencies.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: container-${{ matrix.arch }}
+          path: qa/container/
+          if-no-files-found: warn
+      - name: Push tested architecture image
+        if: inputs.publish
+        shell: bash
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag aptcas:test "$IMAGE:$VERSION-${{ matrix.arch }}"
+          docker push "$IMAGE:$VERSION-${{ matrix.arch }}"
+  publish-index:
+    if: inputs.publish
+    needs: build-test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish multiarchitecture manifest after both builds pass
+        shell: bash
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(python -c 'from aptcas import __version__; print(__version__)')
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          test "$GITHUB_REF" = "refs/tags/v$VERSION"
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx imagetools create --tag "$IMAGE:$VERSION" "$IMAGE:$VERSION-amd64" "$IMAGE:$VERSION-arm64"
+          docker buildx imagetools inspect "$IMAGE:$VERSION" | tee image-index.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: published-image-index
+          path: image-index.txt

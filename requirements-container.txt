@@ -1,0 +1,6 @@
+# Direct dependency pins; not a complete transitive lock.
+numpy==2.3.5
+scipy==1.17.0
+biopython==1.86
+matplotlib==3.10.8
+ViennaRNA==2.7.2

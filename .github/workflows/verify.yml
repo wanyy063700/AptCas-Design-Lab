@@ -1,0 +1,43 @@
+name: Verify RC5 on three operating systems
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/check_release_core.py
+      - run: >-
+          python -m pip install --only-binary=:all: -r requirements-container.txt
+      - run: python -m pip install 'pytest>=8,<10' 'Pillow>=10'
+      - run: python -m pip install --no-deps .
+      - run: python -m pip check
+      - run: python scripts/run_validation.py --out validation_results.zip
+      - name: Test actual Chromium interaction (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python scripts/browser_interaction_smoke.py --out qa/live_browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation-${{ matrix.os }}
+          path: |
+            validation_results.zip
+            validation_*/
+            qa/live_browser/
+          if-no-files-found: warn

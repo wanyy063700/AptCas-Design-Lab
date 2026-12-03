@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0rc5",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "biopython": "1.86",
+    "matplotlib": "3.10.8",
+    "ViennaRNA": null,
+    "nupack": null
+  },
+  "config_schema": "AptCas.Unified.v0.6",
+  "config_sha256": "b4801ff9ebe4f5d46da93155864fe6e93d73bb2e918d2004e0330ca46147e928",
+  "requested_backend": "local_nn_reference",
+  "candidate_count": 404,
+  "unique_blocker_sequences": 321,
+  "engine_status_counts": {
+    "LOCAL_REFERENCE_ONLY": 404
+  },
+  "external_engine_completed": 0,
+  "external_engine_failed": 0,
+  "affinity_available": 404,
+  "model_computable": 404,
+  "source_counts": {
+    "LOCAL_NN_Mg0_NO_FOLDING_TAILS_IGNORED": 400,
+    "LOCAL_NN_Mg0_NO_FOLDING": 4
+  },
+  "scope": "Conditional model, not experimental validation"
+}

@@ -1,0 +1,8 @@
+# Observed direct dependencies in the RC3 Linux QA environment; not a full transitive lock.
+# Python 3.13.5. No optional thermodynamic engine was installed.
+numpy==2.3.5
+scipy==1.17.0
+biopython==1.86
+matplotlib==3.10.8
+pytest==9.0.2
+Pillow==12.3.0
